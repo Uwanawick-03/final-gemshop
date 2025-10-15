@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     {
         // Run production data seeder to clean up test data and create admin users
         $this->call([
+            RolePermissionSeeder::class,
             ProductionDataSeeder::class,
         ]);
     }

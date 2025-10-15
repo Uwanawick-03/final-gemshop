@@ -150,6 +150,32 @@
             background: var(--primary-color);
             color: white;
         }
+
+		/* Compact, neat pagination controls */
+		.pagination {
+			gap: .25rem;
+		}
+
+		.pagination .page-link {
+			padding: .25rem .5rem;
+			min-width: 2rem;
+			height: 2rem;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			font-size: .875rem; /* 14px */
+			line-height: 1;
+			border-radius: .375rem; /* 6px */
+		}
+
+		.pagination .page-item.active .page-link {
+			background: var(--primary-color);
+			border-color: var(--primary-color);
+		}
+
+		.pagination .page-item.disabled .page-link {
+			opacity: .6;
+		}
     </style>
     
     @yield('styles')

@@ -283,9 +283,19 @@ Route::get('/supplier-returns/{supplierReturn}/export-pdf', [\App\Http\Controlle
     Route::post('/mtcs/{mtc}/update-status', [\App\Http\Controllers\MtcController::class, 'updateStatus'])->name('mtcs.update-status');
     Route::get('/mtcs/{mtc}/export-pdf', [\App\Http\Controllers\MtcController::class, 'exportPdf'])->name('mtcs.export-pdf');
     
-    // User Management Routes
-    Route::resource('users', \App\Http\Controllers\UserController::class);
+    // User Management Routes (Admin only)
+    Route::middleware(['permission:users.manage'])->group(function () {
+        Route::get('/user-management', [\App\Http\Controllers\UserManagementDashboardController::class, 'index'])->name('user-management.dashboard');
+        Route::get('/user-management/analytics', [\App\Http\Controllers\UserManagementDashboardController::class, 'analytics'])->name('user-management.analytics');
+        Route::get('/user-management/summary', [\App\Http\Controllers\UserManagementDashboardController::class, 'summary'])->name('user-management.summary');
+        Route::resource('users', \App\Http\Controllers\UserController::class);
+        Route::post('/users/bulk-action', [\App\Http\Controllers\UserController::class, 'bulkAction'])->name('users.bulk-action');
+        Route::get('/users/{user}/activity', [\App\Http\Controllers\UserController::class, 'activity'])->name('users.activity');
+    });
     
-    Route::resource('permissions', PermissionController::class)->except(['show']);
-    Route::resource('roles', RoleController::class)->except(['show']);
+    // Role and Permission Management (Super Admin only)
+    Route::middleware(['permission:roles.manage'])->group(function () {
+        Route::resource('permissions', PermissionController::class)->except(['show']);
+        Route::resource('roles', RoleController::class)->except(['show']);
+    });
 });
